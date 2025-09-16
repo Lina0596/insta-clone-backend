@@ -32,3 +32,33 @@ describe("POST /posts", () => {
     expect(JSON.parse(response.payload)).toEqual(createdPost);
   });
 });
+
+describe("GET /posts", () => {
+  it("should get all posts and return them with a 200 status code", async () => {
+  
+    const app = Fastify();
+
+    const posts = [
+      { id: 1, img_url: "http://example.com/image1.jpg", caption: "First post" },
+      { id: 2, img_url: "http://example.com/image2.jpg", caption: "Second post" },
+    ];
+
+    app.decorate("transactions", {
+      posts: {
+        getById: jest.fn(),
+        getAll: jest.fn().mockReturnValue(posts),
+        create: jest.fn(),
+      },
+    });
+
+    app.register(postsRoutes);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/posts",
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(JSON.parse(response.payload)).toEqual(posts);
+  });
+})
