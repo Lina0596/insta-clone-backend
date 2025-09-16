@@ -18,6 +18,10 @@ describe("POST /posts", () => {
         getAll: jest.fn(),
         create: jest.fn().mockReturnValue(createdPost),
       },
+
+      reels: {
+        getAll: jest.fn(),
+      },
     });
 
     app.register(postsRoutes);
@@ -27,6 +31,8 @@ describe("POST /posts", () => {
       url: "/posts",
       payload: newPostPayload,
     });
+
+    
 
     expect(response.statusCode).toBe(201);
     expect(JSON.parse(response.payload)).toEqual(createdPost);
@@ -48,6 +54,10 @@ describe("GET /posts", () => {
         getById: jest.fn(),
         getAll: jest.fn().mockReturnValue(posts),
         create: jest.fn(),
+      },
+
+      reels: {
+        getAll: jest.fn(),
       },
     });
 
